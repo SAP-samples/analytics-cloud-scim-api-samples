@@ -2,10 +2,9 @@
 	"info": {
 		"_postman_id": "fba17c0b-916b-49da-ab42-ac40604e07ba",
 		"name": "Activities 4101-All-Es-Download All Activities (nodejs)",
-		"description": "# Provided 'as is'\n\nThese samples are being provided \"AS IS\", without any warranty obligations whatsoever on the part of SAP. SAP makes no express or implied warranties of any type, including, but not limited to, implied warranties of merchantability and of fitness for a particular purpose.\n\n# User guide\n\n[https://d.dam.sap.com/a/L1SUAhp/SAP%20SAC%20Activities%20Log%20Sample%20Scripts%20User%20Guide.pdf?rc=10](https://d.dam.sap.com/a/L1SUAhp/SAP%20SAC%20Activities%20Log%20Sample%20Scripts%20User%20Guide.pdf?rc=10)\n\n# Blog (for Q&A)\n\n[https://blogs.sap.com/2023/01/18/sap-analytics-cloud-activities-log-command-line-interface-cli-to-automate-downloads-associated-best-practices/](https://blogs.sap.com/2023/01/18/sap-analytics-cloud-activities-log-command-line-interface-cli-to-automate-downloads-associated-best-practices/)\n\n# About\n\nScript version 0.8.1\n\nSample scripts created by Matthew Shaw, SAP. [https://people.sap.com/matthew.shaw/#content:blogposts](https://people.sap.com/matthew.shaw/#content:blogposts)",
+		"description": "# Provided 'as is'\n\nThese samples are being provided \"AS IS\", without any warranty obligations whatsoever on the part of SAP. SAP makes no express or implied warranties of any type, including, but not limited to, implied warranties of merchantability and of fitness for a particular purpose.\n\n# User guide\n\n[https://d.dam.sap.com/a/L1SUAhp/SAP%20SAC%20Activities%20Log%20Sample%20Scripts%20User%20Guide.pdf?rc=10](https://d.dam.sap.com/a/L1SUAhp/SAP%20SAC%20Activities%20Log%20Sample%20Scripts%20User%20Guide.pdf?rc=10)\n\n# Blog (for Q&A)\n\n[https://blogs.sap.com/2023/01/18/sap-analytics-cloud-activities-log-command-line-interface-cli-to-automate-downloads-associated-best-practices/](https://blogs.sap.com/2023/01/18/sap-analytics-cloud-activities-log-command-line-interface-cli-to-automate-downloads-associated-best-practices/)\n\n# About\n\nScript version 0.8.2\n\nSample scripts created by Matthew Shaw, SAP. [https://people.sap.com/matthew.shaw/#content:blogposts](https://people.sap.com/matthew.shaw/#content:blogposts)",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "31429660",
-		"_collection_link": "https://sap-se.postman.co/workspace/SAP-Analytics-Cloud~8ac5e5ee-c61c-4eda-99cb-9af804973bee/collection/31429660-fba17c0b-916b-49da-ab42-ac40604e07ba?action=share&source=collection_link&creator=31429660"
+		"_exporter_id": "31429660"
 	},
 	"item": [
 		{
@@ -47,19 +46,19 @@
 							"\r",
 							"if (pm.response.code === 200)\r",
 							"    {\r",
-							"        const jsonData = JSON.parse(responseBody);\r",
+							"        const jsonData = JSON.parse(pm.response.text());\r",
 							"        pm.environment.set(\"accesstoken\", jsonData.access_token);  // setting the accesstoken so its re-used for all subsequent requests\r",
 							"        pm.environment.set(\"x-csrf-token\", \"fetch\");               // we will need to request a new csrf-token as we have a new session\r",
 							"        pm.execution.setNextRequest();                                  // we will now get a new x-csrf-token\r",
 							"    }\r",
 							"else if (pm.response.code === 401)\r",
 							"    {\r",
-							"        console.error(pm.info.requestName+' '+pm.info.eventName+': Invalid username or password: '+ responseBody);\r",
+							"        console.error(pm.info.requestName+' '+pm.info.eventName+': Invalid username or password: '+ pm.response.text());\r",
 							"        pm.execution.setNextRequest(null);\r",
 							"    }\r",
 							"else\r",
 							"    {\r",
-							"        console.error(pm.info.requestName+' '+pm.info.eventName+': Unhandled error. Response Body: '+ responseBody);\r",
+							"        console.error(pm.info.requestName+' '+pm.info.eventName+': Unhandled error. Response Body: '+ pm.response.text());\r",
 							"        if (pm.variables.get(\"recovery\") === pm.info.requestName)\r",
 							"        {\r",
 							"            console.error(pm.info.requestName+' '+pm.info.eventName+': Already attempted to get a valid request. Will now quit');\r",
@@ -197,18 +196,18 @@
 							"                            // a setting of 3 is recommended to allow at least 1 re-attempted call and any subsequent call also failing for a potentially different reason\r",
 							"        if (errors >= maxerrors)\r",
 							"        {\r",
-							"            console.error(pm.info.requestName+' '+pm.info.eventName+': Too many continuous errors. Aborting. Response: '+ responseBody);\r",
+							"            console.error(pm.info.requestName+' '+pm.info.eventName+': Too many continuous errors. Aborting. Response: '+ pm.response.text());\r",
 							"            pm.variables.set(\"ContinuousErrors\",0); \r",
 							"            pm.execution.setNextRequest(null);\r",
 							"        }\r",
 							"        else if (errors >= 2)\r",
 							"        {\r",
-							"            console.warn(pm.info.requestName+' '+pm.info.eventName+': Continuous errors detected. Response: '+ responseBody);\r",
+							"            console.warn(pm.info.requestName+' '+pm.info.eventName+': Continuous errors detected. Response: '+ pm.response.text());\r",
 							"            pm.execution.setNextRequest(pm.info.requestName);\r",
 							"        }\r",
 							"        else\r",
 							"        {\r",
-							"            console.warn(pm.info.requestName+' '+pm.info.eventName+': Unexpected error. Response: '+ responseBody);\r",
+							"            console.warn(pm.info.requestName+' '+pm.info.eventName+': Unexpected error. Response: '+ pm.response.text());\r",
 							"            pm.execution.setNextRequest(pm.info.requestName);\r",
 							"        };\r",
 							"    } // end switch pm.response.code\r",
@@ -287,8 +286,8 @@
 							"}\r",
 							"\r",
 							"\r",
-							"// we set the filter is we are passed a date via the variable. The date will need to be in the format YYYYMMDDHHMMSS or can be just YYYYMMDD\r",
-							"// for example 19991231 for 31st Dec 1999\r",
+							"// we set the filter is we are passed a date via the variable. The date will need to be in the format YYYY.MM.DD\r",
+							"// for example 1999.12.31 for 31st Dec 1999\r",
 							"let filter_from = pm.variables.get(\"filter_from\");\r",
 							"if (filter_from)\r",
 							"{\r",
@@ -299,7 +298,9 @@
 							"    pm.variables.set(\"body\",'');\r",
 							"}"
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
 					}
 				},
 				{
@@ -374,16 +375,16 @@
 							"            // it means a setting of 1 would mean any call following would not be allowed to re-attempt the call.\r",
 							"            // a setting of 3 is recommended to allow at least 1 re-attempted call and any subsequent call also failing for a potentially different reason\r",
 							"            if (errors >= maxerrors) {\r",
-							"                console.error(pm.info.requestName + ' ' + pm.info.eventName + ': Too many continuous errors. Aborting. Response: Code '+pm.response.code+' ' + responseBody);\r",
+							"                console.error(pm.info.requestName + ' ' + pm.info.eventName + ': Too many continuous errors. Aborting. Response: Code '+pm.response.code+' ' + pm.response.text());\r",
 							"                pm.variables.set(\"ContinuousErrors\", 0);\r",
 							"                pm.execution.setNextRequest(null);\r",
 							"            }\r",
 							"            else if (errors >= 2) {\r",
-							"                console.warn(pm.info.requestName + ' ' + pm.info.eventName + ': Continuous errors detected. Response: Code '+pm.response.code+' ' + responseBody);\r",
+							"                console.warn(pm.info.requestName + ' ' + pm.info.eventName + ': Continuous errors detected. Response: Code '+pm.response.code+' ' + pm.response.text());\r",
 							"                pm.execution.setNextRequest(pm.info.requestName);\r",
 							"            }\r",
 							"            else {\r",
-							"                console.warn(pm.info.requestName + ' ' + pm.info.eventName + ': Unexpected error. Response: Code '+pm.response.code+' ' + responseBody);\r",
+							"                console.warn(pm.info.requestName + ' ' + pm.info.eventName + ': Unexpected error. Response: Code '+pm.response.code+' ' + pm.response.text());\r",
 							"                pm.execution.setNextRequest(pm.info.requestName);\r",
 							"            };\r",
 							"            if ( (errors<maxerrors ) && (pm.response.code===500) )\r",
@@ -395,7 +396,9 @@
 							"        ;\r",
 							"}; // end switch pm.response.code"
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
 					}
 				}
 			],

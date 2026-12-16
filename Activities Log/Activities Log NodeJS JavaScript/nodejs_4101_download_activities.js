@@ -7,8 +7,8 @@
 //
 //  Developed by Matthew Shaw, SAP https://people.sap.com/matthew.shaw/#content:blogposts
 //
-//	Version 0.8.1
-//  February 2023
+//	Version 0.8.2  (The latest update addresses a change to the API that requires a '.' in the date to filter as expected. The date format 'YYYYMMDD' now needs to be 'YYYY.MM.DD')
+//  December 2026
 //
 //
 //  For full step-by-step instructions please visit the blog and download the user guide
@@ -223,7 +223,7 @@ if (valid_options.includes(option))
 	// the script works by processing each line/row/entry of the activity log, line by line. It is the changing of the date between one row and the next
 	// that determines if a period of time (day, week, month) is complete or not (full or not). So any filter needs to bring back more data to allow for this 
 	// to occur. Hence the filters on dates are much longer than you may think are necessary and it allows for many days where there may not be any activity at all
-	// The format of the date is YYYYMMDD
+	// The format of the date is YYYY.MM.DD
 	// If the filter_from variable is passed into Postman and it is used in the 'body' of the request.
 
 	const filter_from_date = new Date();  // no need to change timezone offset as this must be in GMT as the API only works in GMT
@@ -237,7 +237,7 @@ if (valid_options.includes(option))
 			// set the filter to be 6 days before, just to be on the safe side
 			// We need to getMonth()+1 because January is 0 so this makes January a 1.
 			filter_from_date.setDate(filter_from_date.getDate()-(periods+6));
-			filter_from=filter_from_date.getFullYear().toString().concat(("0"+(filter_from_date.getMonth()+1)).slice(-2),("0"+filter_from_date.getDate()).slice(-2))
+			filter_from=filter_from_date.getFullYear().toString().concat(".",("0"+(filter_from_date.getMonth()+1)).slice(-2),".",("0"+filter_from_date.getDate()).slice(-2))
 			break;
 		}
 		case 'lastfullweek':
@@ -246,7 +246,7 @@ if (valid_options.includes(option))
 			// set the filter to be 10 days after plus a week, just to be on the safe side
 			// We need to getMonth()+1 because January is 0 so this makes January a 1.
 			filter_from_date.setDate(filter_from_date.getDate()-(periods*7+10));
-			filter_from=filter_from_date.getFullYear().toString().concat(("0"+(filter_from_date.getMonth()+1)).slice(-2),("0"+filter_from_date.getDate()).slice(-2))
+			filter_from=filter_from_date.getFullYear().toString().concat(".",("0"+(filter_from_date.getMonth()+1)).slice(-2),".",("0"+filter_from_date.getDate()).slice(-2))
 			break;
 		}
 		case 'lastfullmonth':
@@ -255,7 +255,7 @@ if (valid_options.includes(option))
 			// set the filter to be 19th day two months ago. This allows for some activity between 23rd of that month and the end of that month to allow the script to determine
 			// the next month (last month) is a complete 'full' months worth of activity logs. We need to getMonth()+1 because January is 0 so this makes January a 1.
 			filter_from_date.setMonth(filter_from_date.getMonth()-(periods+1));
-			filter_from=filter_from_date.getFullYear().toString().concat(("0"+(filter_from_date.getMonth()+1)).slice(-2),"23")
+			filter_from=filter_from_date.getFullYear().toString().concat(".",("0"+(filter_from_date.getMonth()+1)).slice(-2),".23")
 			break;
 		}
 	}  // end switch option
